@@ -23,7 +23,9 @@ env:
 
 jobs:
   e2e-tests:
-    runs-on: ubuntu-latest
+    # Épinglé : Ruby 3.3.10 (.ruby-version) n'a pas de binaire prêt pour ubuntu-26.04,
+    # vers lequel pointe désormais ubuntu-latest. À relever avec la version de Ruby.
+    runs-on: ubuntu-24.04
     
     # Configuration des services (base de données, etc.)
     services:
