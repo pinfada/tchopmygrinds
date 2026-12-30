@@ -167,6 +167,11 @@ const LeafletMap = ({
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          // Demande les tuiles en mode CORS (OpenStreetMap répond
+          // Access-Control-Allow-Origin: *). Sans cela, une page isolée
+          // cross-origin (COEP: require-corp), comme la sandbox railsbox,
+          // refuse ces images et la carte reste grise.
+          crossOrigin="anonymous"
         />
 
         <MapController
